@@ -255,8 +255,14 @@
       )
       .join('');
 
-    fillRelationBtn($('resAllyBtn'), res.ally, '聊 AI 最投缘');
-    fillRelationBtn($('resNemesisBtn'), res.nemesis, '饭桌必吵架');
+    const allySub = res.allyMatchPct
+      ? `同频 ${res.allyMatchPct}% · 聊 AI 最投缘`
+      : '聊 AI 最投缘';
+    const nemSub = res.nemesisModule
+      ? `在「${res.nemesisModule.name}」上最不对付`
+      : '饭桌必吵架';
+    fillRelationBtn($('resAllyBtn'), res.ally, allySub);
+    fillRelationBtn($('resNemesisBtn'), res.nemesis, nemSub);
 
     const extraBox = $('resExtraHiddenBox');
     if (res.triggeredHidden.length > 1) {
