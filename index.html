@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AITI · AI 时代人格态度普查</title>
+  <meta name="description" content="AI 时代人格态度倾向测试：完整版 27 题 / 快速版 15 题，4 大板块、12 个维度、20 种人格原型与隐藏彩蛋。" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./data.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="paper-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand-btn" id="btnHome" type="button" title="返回首页">
+        <span class="brand-stamp">AITI</span>
+        <span class="brand-text">AI 时代人格态度普查</span>
+      </button>
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="btnOpenGallery" type="button">人格图鉴</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== 首页视图 ==================== -->
+    <section class="view view-landing active" id="viewLanding">
+      <div class="dossier-card landing-hero">
+        <div class="dossier-meta">
+          <span class="mono-tag">碳基生物态度观察站</span>
+          <span class="mono-tag tag-outline">完整版 27 题 · 快速版 15 题 · 含隐藏彩蛋</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              AI 时代来了，<br />
+              你到底是<span class="highlight-ink">哪一派碳基生物</span>？
+            </h1>
+            <p class="hero-lead">
+              有人想焊死油门迎神，有人笃定终产者通吃，有人盼着领 UBI，还有人边骂 AI 边敲下“辛苦了”。
+            </p>
+            <p class="hero-sub">
+              按第一直觉选就行。想细致画像选 27 题完整版，赶时间选 15 题快速版（保留全部 12 维度与 3 道隐藏彩蛋）。
+            </p>
+
+            <div class="cta-row">
+              <button class="primary-btn" id="btnStartFull" type="button">
+                <span>完整测试（27 题）</span>
+                <span class="btn-arrow">→</span>
+              </button>
+              <button class="secondary-btn quick-btn" id="btnStartQuick" type="button">
+                <span>⚡ 快速测试（15 题）</span>
+              </button>
+              <button class="ghost-btn landing-gallery-btn" id="btnLandingGallery" type="button">
+                翻看人格图鉴
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-ticket" aria-label="测试样本预览">
+            <div class="ticket-header">
+              <span class="mono-mini">SAMPLE DOSSIER // 部分档案预览</span>
+              <span class="dot-live"></span>
+            </div>
+            <div class="sample-stamps">
+              <div class="mini-stamp" style="--stamp-color:#D94826">
+                <strong>e/acc</strong>
+                <span>降临派狂信徒</span>
+              </div>
+              <div class="mini-stamp" style="--stamp-color:#1F4FD8">
+                <strong>FINAL</strong>
+                <span>终产者预言家</span>
+              </div>
+              <div class="mini-stamp" style="--stamp-color:#0F766E">
+                <strong>LEVER</strong>
+                <span>超级个体杠杆怪</span>
+              </div>
+              <div class="mini-stamp" style="--stamp-color:#D97706">
+                <strong>POLITE</strong>
+                <span>天网求生礼貌人</span>
+              </div>
+              <div class="mini-stamp" style="--stamp-color:#CA8A04">
+                <strong>SPLIT</strong>
+                <span>口嫌体正直分裂体</span>
+              </div>
+              <div class="mini-stamp" style="--stamp-color:#7E22CE">
+                <strong>???</strong>
+                <span>隐藏彩蛋档案</span>
+              </div>
+            </div>
+            <div class="ticket-footer">
+              <span>键盘快捷：1~4 选答案 · Backspace 返回上一题</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="modules-preview" id="modulesPreview"></div>
+    </section>
+
+    <!-- ==================== 答题视图 ==================== -->
+    <section class="view view-quiz" id="viewQuiz">
+      <div class="quiz-progress-wrap">
+        <div class="progress-meta">
+          <div class="progress-tags">
+            <span class="mono-tag" id="quizTag">技术直觉</span>
+            <span class="mono-tag tag-outline" id="quizModePill">完整版</span>
+          </div>
+          <span class="mono-counter" id="quizCounter">01 / 27</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="dossier-card quiz-card" id="quizCard">
+        <div class="question-index mono-mini" id="questionIdLabel">QUESTION #01</div>
+        <h2 class="question-prompt" id="questionPrompt"></h2>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="quiz-footer">
+          <button class="ghost-btn" id="btnPrevQuestion" type="button">← 上一题</button>
+          <span class="quiz-hint">按第一直觉选即可</span>
+          <button class="ghost-btn danger-text" id="btnQuitQuiz" type="button">重头开始</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 结果报告视图 ==================== -->
+    <section class="view view-result" id="viewResult">
+      <div class="dossier-card result-hero" id="resultHeroCard">
+        <div class="dossier-meta">
+          <span class="mono-tag" id="resModeBadge">常规档案判定</span>
+          <span class="mono-tag tag-outline" id="resSignature">HHL-MLH-HML-MMH</span>
+        </div>
+
+        <div class="result-top-grid">
+          <div class="result-identity">
+            <div class="camp-pill" id="resCampName">阵营</div>
+            <div class="stamp-row">
+              <div class="big-stamp" id="resCode">POLITE</div>
+              <div class="match-box">
+                <span class="match-label">原型契合度</span>
+                <strong class="match-value" id="resMatchPct">89%</strong>
+              </div>
+            </div>
+            <h1 class="result-name" id="resName">天网求生礼貌人</h1>
+            <p class="result-tagline" id="resTagline"></p>
+          </div>
+
+          <div class="quote-slip">
+            <span class="mono-mini">OVERHEARD // 高频口头禅</span>
+            <blockquote id="resQuote"></blockquote>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="primary-btn" id="btnMakePoster" type="button">生成结果海报图</button>
+          <button class="secondary-btn" id="btnCopyText" type="button">复制文字战报</button>
+          <button class="secondary-btn" id="btnResultGallery" type="button">翻看人格图鉴</button>
+          <button class="secondary-btn" id="btnRetake" type="button">再测一次</button>
+        </div>
+      </div>
+
+      <div class="result-body-grid">
+        <article class="dossier-card result-section">
+          <div class="section-head">
+            <span class="mono-mini">PROFILE // 档案侧写</span>
+            <h3>你是怎么在 AI 时代过日子的</h3>
+          </div>
+          <p class="portrait-text" id="resPortrait"></p>
+
+          <div class="section-head sub-head">
+            <span class="mono-mini">SYMPTOMS // 确诊症状</span>
+            <h3>监控拍到的三个瞬间</h3>
+          </div>
+          <ul class="symptoms-list" id="resSymptoms"></ul>
+
+          <div class="prescription-box">
+            <span class="mono-mini">PRESCRIPTION // 碳基生存处方</span>
+            <p id="resPrescription"></p>
+          </div>
+        </article>
+
+        <aside class="result-side-stack">
+          <div class="dossier-card relation-card">
+            <div class="section-head">
+              <span class="mono-mini">SECONDARY // 潜藏人格</span>
+              <h3 id="resSecondaryHeading">你的 B 面潜藏人格</h3>
+            </div>
+            <button class="relation-pill wide" id="resSecondaryBtn" type="button"></button>
+            <div class="top3-wrap" id="resTop3Wrap"></div>
+          </div>
+
+          <div class="dossier-card relation-card">
+            <div class="section-head">
+              <span class="mono-mini">CHEMISTRY // 阵营社交指南</span>
+              <h3>搭子与死对头</h3>
+            </div>
+            <div class="chem-grid">
+              <div>
+                <div class="chem-label">灵魂搭子</div>
+                <button class="relation-pill" id="resAllyBtn" type="button"></button>
+              </div>
+              <div>
+                <div class="chem-label">天生死对头</div>
+                <button class="relation-pill" id="resNemesisBtn" type="button"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dossier-card hidden-banner" id="resExtraHiddenBox" hidden>
+            <div class="section-head">
+              <span class="mono-mini">EASTER EGGS // 同场触发彩蛋</span>
+              <h3>顺手点亮的其他隐藏档案</h3>
+            </div>
+            <div class="extra-hidden-list" id="resExtraHiddenList"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 仅在测出本人结果后展示个人 12 维特征维度 -->
+      <section class="dossier-card dimensions-card">
+        <div class="section-head">
+          <span class="mono-mini">YOUR SPECTRUM // 个人 12 维特征坐标</span>
+          <h3>你本次测出的 AI 态度频谱</h3>
+        </div>
+        <div class="modules-breakdown" id="resModulesBreakdown"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ==================== 人格图鉴弹窗 ==================== -->
+  <div class="modal-backdrop" id="galleryModal" hidden>
+    <div class="modal-sheet gallery-sheet" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-mini">ARCHIVE ROSTER // 档案图鉴</span>
+          <h2 id="galleryTitle">AI 时代人格图鉴（共 20 种）</h2>
+        </div>
+        <button class="close-btn" id="btnCloseGallery" type="button" aria-label="关闭">✕</button>
+      </div>
+
+      <div class="camp-tabs" id="galleryTabs"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 单个人格详情弹窗 ==================== -->
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <div class="modal-sheet detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <div class="modal-header">
+        <div>
+          <span class="mono-mini" id="detailCamp">阵营</span>
+          <h2 id="detailName">人格名称</h2>
+        </div>
+        <button class="close-btn" id="btnCloseDetail" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="detail-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 结果海报预览弹窗 ==================== -->
+  <div class="modal-backdrop" id="posterModal" hidden>
+    <div class="modal-sheet poster-sheet" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-mini">SHARE CARD // 鉴定海报已生成</span>
+          <h2 id="posterTitle">长按或点击下载分享给朋友</h2>
+        </div>
+        <button class="close-btn" id="btnClosePoster" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="poster-preview-wrap">
+        <img id="posterImg" alt="AITI 鉴定结果海报" />
+      </div>
+      <div class="poster-actions">
+        <a class="primary-btn" id="btnDownloadPoster" download="AITI-结果海报.png">下载高清 PNG 海报</a>
+        <button class="secondary-btn" id="btnClosePoster2" type="button">关闭预览</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <span>AITI · 碳基生物态度观察站</span>
+  </footer>
+</body>
+</html>
