@@ -7,4 +7,4 @@
 - **20 种人格原型**：16 种常规人格 + 3 种隐藏彩蛋 + 1 种低匹配兜底人格
 - **结果分享**：支持离线生成高清 PNG 结果海报与一键复制文字战报
 
-在线体验（开启 GitHub Pages 后生效）：https://hansest.github.io/aiti-test/
+在线体验：https://hansest.github.io/aiti-test/
